@@ -1,16 +1,16 @@
 module.exports = {
-  'pubsweet-server': {
-    secret: 'PUBSWEET_SECRET',
-    db: {
-      user: 'POSTGRES_USER',
-      password: 'POSTGRES_PASSWORD',
-      host: 'POSTGRES_HOST',
-      database: 'POSTGRES_DB',
-      port: 'POSTGRES_PORT',
-    },
-    port: 'SERVER_PORT',
-    publicURL: 'PUBLIC_URL',
+  secret: 'SECRET',
+  db: {
+    host: 'POSTGRES_HOST',
+    port: 'POSTGRES_PORT',
+    database: 'POSTGRES_DB',
+    user: 'POSTGRES_USER',
+    password: 'POSTGRES_PASSWORD',
   },
+
+  port: 'SERVER_PORT',
+  serverUrl: 'SERVER_URL',
+
   clientID: 'CLIENT_ID',
   clientSecret: 'CLIENT_SECRET',
 }

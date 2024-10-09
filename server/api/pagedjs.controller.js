@@ -1,12 +1,11 @@
-const express = require('express')
-const { logger } = require('@coko/server')
-const fs = require('fs-extra')
 const path = require('path')
-const { authenticate } = require('@coko/service-auth')
 const crypto = require('crypto')
-const config = require('config')
-
 const { exec } = require('child_process')
+const fs = require('fs-extra')
+const express = require('express')
+
+const { logger, serverUrl } = require('@coko/server')
+const { authenticate } = require('@coko/service-auth')
 
 const {
   uploadHandler,
@@ -167,10 +166,6 @@ const previewerLinkHandler = async (req, res) => {
     const { path: filePath } = req.file
 
     const id = new Date().getTime() // this is the current timestamp, this is due to cron clean up purposes
-
-    const { publicURL, port } = config.get('pubsweet-server')
-
-    const serverUrl = publicURL || `http://localhost${port ? `:${port}` : ''}`
 
     await fs.ensureDir(`${path.join(__dirname, '..', 'static')}`)
 

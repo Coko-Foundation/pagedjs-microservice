@@ -1,19 +1,16 @@
-const { cron } = require('@coko/server')
 const fs = require('fs-extra')
 const path = require('path')
-// Deprecated
-// Clean-up static folder every Sunday @ 08:05 am
-// cron.schedule('5 8 * * Sun', async () => {
 
 // Clean-up static folder every 5 minutes and delete folders created 10 minutes ago
-cron.schedule('*/5 * * * *', async () => {
+const cleanup = () => {
+  /* eslint-disable-next-line no-console */
+  console.info('Cleaning up static folder...')
+
   try {
     fs.readdir(
       `${path.join(__dirname, '..', 'static')}`,
       async (err, files) => {
-        if (err) {
-          throw new Error(err)
-        }
+        if (err) throw err
 
         await Promise.all(
           files.map(async file => {
@@ -42,4 +39,6 @@ cron.schedule('*/5 * * * *', async () => {
   } catch (e) {
     throw new Error(e)
   }
-})
+}
+
+module.exports = cleanup

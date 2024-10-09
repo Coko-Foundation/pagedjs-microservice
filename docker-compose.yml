@@ -2,49 +2,27 @@ version: '2'
 
 services:
   server:
+    tty: true
     depends_on:
       - db
     build:
       context: .
       dockerfile: ./Dockerfile-development
+    command: ['yarn', 'coko-server', 'start-dev']
     ports:
       - ${SERVER_PORT:-3000}:${SERVER_PORT:-3000}
-    environment:
-      - PUBSWEET_SECRET=${PUBSWEET_SECRET:-dev_secret}
-      - SERVER_PORT=${SERVER_PORT:-3000}
-      - POSTGRES_USER=${POSTGRES_USER:-pagedjs_user_dev}
-      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-secretpassword}
-      - POSTGRES_HOST=${POSTGRES_HOST:-db}
-      - POSTGRES_DB=${POSTGRES_DB:-pagedjs_dev_db}
-      - POSTGRES_PORT=${POSTGRES_PORT:-5432}
-      - PUBLIC_URL=${PUBLIC_URL:-}
-      - NODE_ENV=development
     security_opt:
       - seccomp:unconfined
-    entrypoint:
-      [
-        'dumb-init',
-        '--',
-        'sh',
-        'scripts/wait-for-it',
-        'db:5432',
-        '--',
-        'sh',
-        'scripts/setupDevServer.sh',
-      ]
-    command:
-      [
-        'node_modules/.bin/nodemon',
-        './server/startServer.js',
-        '--watch',
-        'server',
-        '--watch',
-        'config',
-        '--ext',
-        'js,graphql',
-        '--ignore',
-        '/static/*',
-      ]
+    environment:
+      - NODE_ENV=development
+      - SECRET=${SECRET:-dev_secret}
+      - SERVER_PORT=${SERVER_PORT:-3000}
+      - SERVER_URL=${SERVER_URL:-}
+      - POSTGRES_HOST=${POSTGRES_HOST:-db}
+      - POSTGRES_PORT=${POSTGRES_PORT:-5432}
+      - POSTGRES_DB=${POSTGRES_DB:-pagedjs_dev_db}
+      - POSTGRES_USER=${POSTGRES_USER:-pagedjs_user_dev}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-secretpassword}
     volumes:
       - ./server:/home/node/pagedjs/server
       - ./config:/home/node/pagedjs/config
@@ -52,8 +30,6 @@ services:
   db:
     image: postgres:14.4-alpine
     environment:
-      - POSTGRES_USER=${POSTGRES_USER:-pagedjs_user_dev}
       - POSTGRES_DB=${POSTGRES_DB:-pagedjs_dev_db}
+      - POSTGRES_USER=${POSTGRES_USER:-pagedjs_user_dev}
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-secretpassword}
-    volumes:
-      - ./scripts/init-pgboss.sql:/docker-entrypoint-initdb.d/init-pgboss.sql

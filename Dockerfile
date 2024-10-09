@@ -33,6 +33,4 @@ RUN yarn add ghostscript4js
 
 COPY --chown=node:node . .
 
-ENTRYPOINT ["dumb-init", "--"]
-
-CMD ["sh", "./scripts/setupProdServer.sh"]
+CMD ["yarn", "coko-server", "start"]
