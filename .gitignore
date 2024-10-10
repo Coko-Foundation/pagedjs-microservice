@@ -15,3 +15,12 @@ uploads/*
 server/static/*
 !server/static/common-stylesheets/
 !config/.gitkeep
+
+# Yarn files
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions

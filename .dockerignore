@@ -1,7 +1,6 @@
 database
 node_modules
 temp
-.*
 config/*.env
 *.config.*
 docker-compose.yml
@@ -12,3 +11,6 @@ logs
 server/static/*
 !server/static/common-stylesheets
 *.log
+
+.yarn/cache
+.yarn/install-state.gz

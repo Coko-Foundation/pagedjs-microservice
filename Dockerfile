@@ -1,4 +1,4 @@
-FROM node:20.0.0-alpine3.16
+FROM node:20.18.0-alpine3.19
 
 # Configuration for GS4JS
 ENV GS4JS_HOME=/usr/lib
@@ -20,14 +20,16 @@ RUN mkdir -p /home/node/Downloads
 
 WORKDIR /home/node/pagedjs
 
+RUN corepack enable
 RUN chown -R node:node /home/node/pagedjs
 
 USER node
 
+COPY --chown=node:node .yarnrc.yml .
 COPY --chown=node:node package.json ./package.json
 COPY --chown=node:node yarn.lock ./yarn.lock
 
-RUN yarn
+RUN yarn install --immutable
 
 RUN yarn add ghostscript4js
 

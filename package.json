@@ -4,7 +4,7 @@
   "description": "Service that converts an HTML file into pdf, and pagedjs previewer",
   "main": "server/index.js",
   "scripts": {
-    "cz": "git-cz",
+    "cz": "./node_modules/.bin/lint-staged && ./node_modules/.bin/git-cz",
     "prepare": "husky install",
     "release": "standard-version",
     "create:client": "createServiceClient"
@@ -44,10 +44,5 @@
       "path": "cz-customizable"
     }
   },
-  "husky": {
-    "hooks": {
-      "commit-msg": "commitlint -E HUSKY_GIT_PARAMS"
-    }
-  },
-  "packageManager": "yarn@1.22.22+sha1.ac34549e6aa8e7ead463a7407e1c7390f61a6610"
+  "packageManager": "yarn@4.5.0"
 }
