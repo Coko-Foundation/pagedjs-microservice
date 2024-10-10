@@ -1,0 +1,13 @@
+stages:
+  - release
+
+release:
+  image: node:22
+  services:
+    - docker:dind
+  before_script:
+    - docker login -u $DOCKERHUB_USERNAME -p $DOCKERHUB_PASSWORD
+  script:
+    - npx semantic-release
+  only:
+    - main
