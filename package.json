@@ -35,9 +35,14 @@
     "winston": "2"
   },
   "devDependencies": {
-    "@coko/lint": "^2.0.1",
+    "@babel/eslint-parser": "^7.25.8",
+    "@coko/lint": "^2.1.0",
+    "@semantic-release/changelog": "^6.0.3",
+    "@semantic-release/exec": "^6.0.3",
+    "@semantic-release/git": "^10.0.1",
+    "@semantic-release/gitlab": "^13.2.1",
     "jest": "^28.1.3",
-    "standard-version": "^7.1.0"
+    "semantic-release": "^24.1.2"
   },
   "config": {
     "commitizen": {

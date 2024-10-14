@@ -13,10 +13,6 @@ module.exports = {
             type: 'refactor',
             release: 'minor',
           },
-          {
-            type: 'chore',
-            release: 'minor',
-          },
         ],
       },
     ],
@@ -24,9 +20,21 @@ module.exports = {
     '@semantic-release/changelog',
     '@semantic-release/git',
     [
+      '@semantic-release/gitlab',
+      {
+        assets: [
+          {
+            label: 'Dockerhub release',
+            url: 'https://hub.docker.com/r/cokoapps/pagedjs/tags',
+          },
+        ],
+      },
+    ],
+    [
       '@semantic-release/exec',
       {
-        prepareCmd: 'docker build -t cokoapps/pagedjs:${nextRelease.version} .',
+        prepareCmd:
+          'docker build --tag cokoapps/pagedjs:${nextRelease.version} .',
         publishCmd: 'docker push cokoapps/pagedjs:${nextRelease.version}',
       },
     ],
