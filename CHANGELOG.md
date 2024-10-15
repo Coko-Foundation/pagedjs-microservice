@@ -8,7 +8,7 @@
 
 ### BREAKING CHANGES
 
-* changed environment variables public url and pubsweet secret
+* Renamed environment variables: `PUBLIC_URL` to `SERVER_URL`, `PUBSWEET_SECRET` to `SECRET`
 
 # Changelog
 
