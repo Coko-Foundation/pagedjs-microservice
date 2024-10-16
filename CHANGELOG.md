@@ -1,6 +1,14 @@
-# Changelog
+# [2.0.0](https://gitlab.coko.foundation/cokoapps/pagedjs/compare/v1.6.10...v2.0.0) (2024-10-15)
 
-All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
+
+### chore
+
+* move to yarn v4 ([25fe615](https://gitlab.coko.foundation/cokoapps/pagedjs/commit/25fe615639a57469cebc1d337dd2446616abca9e))
+
+
+### BREAKING CHANGES
+
+* Renamed environment variables: `PUBLIC_URL` to `SERVER_URL`, `PUBSWEET_SECRET` to `SECRET`
 
 ### [1.6.10](https://gitlab.coko.foundation/cokoapps/pagedjs/compare/v1.6.9...v1.6.10) (2024-01-31)
 
