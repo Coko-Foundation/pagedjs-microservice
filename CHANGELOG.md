@@ -1,3 +1,10 @@
+## [2.0.1](https://gitlab.coko.foundation/cokoapps/pagedjs/compare/v2.0.0...v2.0.1) (2024-10-24)
+
+
+### Bug Fixes
+
+* Content-Security-Policy for embedding in iframes ([59dbd87](https://gitlab.coko.foundation/cokoapps/pagedjs/commit/59dbd8784ca54e2a5d01eabe819f2182d46af89a))
+
 # [2.0.0](https://gitlab.coko.foundation/cokoapps/pagedjs/compare/v1.6.10...v2.0.0) (2024-10-15)
 
 
