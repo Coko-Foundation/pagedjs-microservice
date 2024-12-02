@@ -33,6 +33,7 @@ const uploadHandler = multer({ storage, fileFilter }).single('zip')
 
 const removeFrameGuard = (_, res, next) => {
   res.removeHeader('X-Frame-Options')
+  res.setHeader('Content-Security-Policy', 'frame-ancestors *')
   next()
 }
 
