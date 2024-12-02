@@ -1,3 +1,10 @@
+## [2.0.2](https://gitlab.coko.foundation/cokoapps/pagedjs/compare/v2.0.1...v2.0.2) (2024-12-02)
+
+
+### Bug Fixes
+
+* bump service-auth version to exit create:client script ([1703bbf](https://gitlab.coko.foundation/cokoapps/pagedjs/commit/1703bbfe7da3da1696c6cc203132267d35a78916))
+
 ## [2.0.1](https://gitlab.coko.foundation/cokoapps/pagedjs/compare/v2.0.0...v2.0.1) (2024-10-24)
 
 
