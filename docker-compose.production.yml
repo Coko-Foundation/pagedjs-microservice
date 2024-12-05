@@ -1,4 +1,5 @@
-version: '2'
+# This file is meant for running a production build LOCALLY.
+# If you use the pagedjs microservice in production, use the pre-built image cokoapps/pagedjs/
 
 services:
   server:
@@ -11,13 +12,20 @@ services:
       - seccomp:unconfined
     environment:
       - NODE_ENV=production
-      - SECRET=${SECRET}
-      - SERVER_PORT=${SERVER_PORT}
-      - SERVER_URL=${SERVER_URL}
-      - POSTGRES_HOST=${POSTGRES_HOST}
-      - POSTGRES_PORT=${POSTGRES_PORT}
-      - POSTGRES_DB=${POSTGRES_DB}
-      - POSTGRES_USER=${POSTGRES_USER}
-      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      - SECRET=${SECRET:-dev_secret}
+      - SERVER_PORT=${SERVER_PORT:-3000}
+      - SERVER_URL=${SERVER_URL:-}
+      - POSTGRES_HOST=${POSTGRES_HOST:-db}
+      - POSTGRES_PORT=${POSTGRES_PORT:-5432}
+      - POSTGRES_DB=${POSTGRES_DB:-pagedjs_dev_db}
+      - POSTGRES_USER=${POSTGRES_USER:-pagedjs_user_dev}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-secretpassword}
       - CLIENT_ID=${CLIENT_ID}
       - CLIENT_SECRET=${CLIENT_SECRET}
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB:-pagedjs_dev_db}
+      - POSTGRES_USER=${POSTGRES_USER:-pagedjs_user_dev}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-secretpassword}

@@ -30,6 +30,7 @@
     "config": "^3.3.2",
     "express": "^4.18.2",
     "fs-extra": "^11.1.1",
+    "ghostscript4js": "^3.2.3",
     "multer": "1.4.5-lts.1",
     "pagedjs-cli": "0.4.3",
     "winston": "2"

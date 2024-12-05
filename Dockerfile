@@ -31,8 +31,6 @@ COPY --chown=node:node yarn.lock ./yarn.lock
 
 RUN yarn workspaces focus --production
 
-RUN yarn add ghostscript4js
-
 COPY --chown=node:node . .
 
 CMD ["yarn", "coko-server", "start"]
