@@ -4,13 +4,25 @@ FROM node:20.18.0-alpine3.19
 ENV GS4JS_HOME=/usr/lib
 ENV CONNECTION_TIMEOUT=60000
 
-RUN apk update && apk add --no-cache python3 bash coreutils unzip dumb-init ghostscript git ghostscript-dev make gcc g++ chromium \
-    nss \
+RUN apk update && apk add --no-cache \
+    bash \
+    ca-certificates \
+    chromium \
+    coreutils \
+    dumb-init \
     freetype \
     freetype-dev \
+    g++ \
+    gcc \
+    ghostscript \
+    ghostscript-dev \
+    git \
     harfbuzz \
-    ca-certificates \
-    ttf-freefont 
+    make \
+    nss \
+    python3 \
+    ttf-freefont \
+    unzip
 
 # Tell Puppeteer to skip installing Chrome. We'll be using the installed package.
 ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true \
@@ -30,6 +42,9 @@ COPY --chown=node:node package.json ./package.json
 COPY --chown=node:node yarn.lock ./yarn.lock
 
 RUN yarn workspaces focus --production
+
+RUN yarn cache clean
+RUN rm -rf ~/.npm
 
 COPY --chown=node:node . .
 
