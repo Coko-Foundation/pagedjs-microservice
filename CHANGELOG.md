@@ -1,3 +1,5 @@
+## [2.0.6](https://gitlab.coko.foundation/cokoapps/pagedjs/compare/v2.0.5...v2.0.6) (2024-12-05)
+
 ## [2.0.5](https://gitlab.coko.foundation/cokoapps/pagedjs/compare/v2.0.4...v2.0.5) (2024-12-05)
 
 
