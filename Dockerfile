@@ -29,7 +29,7 @@ COPY --chown=node:node .yarnrc.yml .
 COPY --chown=node:node package.json ./package.json
 COPY --chown=node:node yarn.lock ./yarn.lock
 
-RUN yarn install --immutable
+RUN yarn install --immutable --production
 
 RUN yarn add ghostscript4js
 
