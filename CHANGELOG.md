@@ -1,3 +1,10 @@
+## [2.0.4](https://gitlab.coko.foundation/cokoapps/pagedjs/compare/v2.0.3...v2.0.4) (2024-12-05)
+
+
+### Bug Fixes
+
+* track ghostscript4js in dependencies ([3b2f120](https://gitlab.coko.foundation/cokoapps/pagedjs/commit/3b2f1209f0d00fdf808ae59593f8a262fb08ee8a))
+
 ## [2.0.3](https://gitlab.coko.foundation/cokoapps/pagedjs/compare/v2.0.2...v2.0.3) (2024-12-05)
 
 
