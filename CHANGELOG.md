@@ -1,3 +1,10 @@
+## [2.0.5](https://gitlab.coko.foundation/cokoapps/pagedjs/compare/v2.0.4...v2.0.5) (2024-12-05)
+
+
+### Bug Fixes
+
+* remove yarn and npm cache from containers ([7da2f1c](https://gitlab.coko.foundation/cokoapps/pagedjs/commit/7da2f1c5ab03f57a6e04a788ca19eb00c30f0c2b))
+
 ## [2.0.4](https://gitlab.coko.foundation/cokoapps/pagedjs/compare/v2.0.3...v2.0.4) (2024-12-05)
 
 
