@@ -4,6 +4,14 @@
 ### Bug Fixes
 
 * do not install dev dependencies in production ([1f3e332](https://gitlab.coko.foundation/cokoapps/pagedjs/commit/1f3e33227b56972adaf2675e3275ba08d51038fd))
+* fix production dependencies install ([c9808b8](https://gitlab.coko.foundation/cokoapps/pagedjs/commit/c9808b8c031d207d630d2734509bfd5403e723fd))
+
+## [2.0.3](https://gitlab.coko.foundation/cokoapps/pagedjs/compare/v2.0.2...v2.0.3) (2024-12-05)
+
+
+### Bug Fixes
+
+* do not install dev dependencies in production ([1f3e332](https://gitlab.coko.foundation/cokoapps/pagedjs/commit/1f3e33227b56972adaf2675e3275ba08d51038fd))
 
 ## [2.0.2](https://gitlab.coko.foundation/cokoapps/pagedjs/compare/v2.0.1...v2.0.2) (2024-12-02)
 
