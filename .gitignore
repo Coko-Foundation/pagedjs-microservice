@@ -11,6 +11,7 @@ logs/*
 tmp/
 temp/
 uploads/*
+.env
 .env.*
 server/static/*
 !server/static/common-stylesheets/
