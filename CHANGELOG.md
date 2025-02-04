@@ -1,3 +1,10 @@
+## [2.0.7](https://gitlab.coko.foundation/cokoapps/pagedjs/compare/v2.0.6...v2.0.7) (2025-02-04)
+
+
+### Bug Fixes
+
+* fix postgres ssl connections ([2508e9b](https://gitlab.coko.foundation/cokoapps/pagedjs/commit/2508e9b26f08019793e7904ceb551f4ba200bc87))
+
 ## [2.0.6](https://gitlab.coko.foundation/cokoapps/pagedjs/compare/v2.0.5...v2.0.6) (2024-12-05)
 
 ## [2.0.5](https://gitlab.coko.foundation/cokoapps/pagedjs/compare/v2.0.4...v2.0.5) (2024-12-05)
