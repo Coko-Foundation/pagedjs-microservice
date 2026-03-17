@@ -1,3 +1,10 @@
+## [2.0.8](https://github.com/Coko-Foundation/pagedjs-microservice/compare/v2.0.7...v2.0.8) (2026-03-17)
+
+
+### Bug Fixes
+
+* add github ci pipeline ([#1](https://github.com/Coko-Foundation/pagedjs-microservice/issues/1)) ([a6e9050](https://github.com/Coko-Foundation/pagedjs-microservice/commit/a6e90509575390aa3aacb848e9a8d66621f02932))
+
 ## [2.0.7](https://gitlab.coko.foundation/cokoapps/pagedjs/compare/v2.0.6...v2.0.7) (2025-02-04)
 
 
